@@ -81,67 +81,10 @@ footer{text-align:center; color:var(--muted); font-size:.85rem; padding:10px 0 0
   .markrow{flex-direction:column; align-items:flex-start;}
   .markrow figure{flex:none;}
 }
-
-.lang-bar{
-  position:sticky; top:0; z-index:50;
-  display:flex; gap:10px; align-items:center; justify-content:flex-end;
-  margin:0 -12px 12px; padding:8px 14px;
-  background:rgba(255,255,255,.94); backdrop-filter:blur(4px);
-  border-bottom:1px solid var(--line);
-}
-.lang-bar label{font-size:.85rem; color:var(--muted); font-weight:600;}
-.lang-bar select{
-  font:inherit; font-size:.9rem; padding:6px 10px; border-radius:8px;
-  border:1px solid var(--line); background:#fff; color:var(--ink); max-width:62vw;
-}
-.lang-note{
-  display:none; gap:10px; align-items:flex-start;
-  margin:0 0 14px; padding:10px 14px; border-radius:10px;
-  background:#fff8e1; border:1px solid #f0d060; color:#7a5b00; font-size:.92rem;
-}
-.lang-note.show{display:flex;}
-.lang-note button{
-  margin-left:auto; flex:0 0 auto; border:none; background:none;
-  font-size:1.05rem; line-height:1; cursor:pointer; color:#7a5b00; padding:0 2px;
-}
 </style>
 </head>
 <body>
 <div class="wrap">
-<div class="lang-bar">
-  <label for="lang-select">&#127760; Language</label>
-  <select id="lang-select">
-    <option value="en" selected>English</option>
-    <option value="zh">中文 (Chinese)</option>
-    <option value="bg">Български (Bulgarian)</option>
-    <option value="hr">Hrvatski (Croatian)</option>
-    <option value="cs">Čeština (Czech)</option>
-    <option value="da">Dansk (Danish)</option>
-    <option value="nl">Nederlands (Dutch)</option>
-    <option value="et">Eesti (Estonian)</option>
-    <option value="fi">Suomi (Finnish)</option>
-    <option value="fr">Fran&ccedil;ais (French)</option>
-    <option value="de">Deutsch (German)</option>
-    <option value="el">&Epsilon;&lambda;&lambda;&eta;&nu;&iota;&kappa;&#940; (Greek)</option>
-    <option value="hu">Magyar (Hungarian)</option>
-    <option value="ga">Gaeilge (Irish)</option>
-    <option value="it">Italiano (Italian)</option>
-    <option value="lv">Latvie&scaron;u (Latvian)</option>
-    <option value="lt">Lietuvi&#371; (Lithuanian)</option>
-    <option value="mt">Malti (Maltese)</option>
-    <option value="pl">Polski (Polish)</option>
-    <option value="pt">Portugu&ecirc;s (Portuguese)</option>
-    <option value="ro">Rom&acirc;n&#259; (Romanian)</option>
-    <option value="sk">Sloven&#269;ina (Slovak)</option>
-    <option value="sl">Sloven&#353;&#269;ina (Slovenian)</option>
-    <option value="es">Espa&ntilde;ol (Spanish)</option>
-    <option value="sv">Svenska (Swedish)</option>
-  </select>
-</div>
-<div class="lang-note" id="lang-note">
-  <span id="lang-note-text"></span>
-  <button id="lang-note-close" aria-label="Close">&#10005;</button>
-</div>
 
 <header class="hero">
   <h1>Li&#8209;ion Battery 503040</h1>
@@ -189,12 +132,12 @@ footer{text-align:center; color:var(--muted); font-size:.85rem; padding:10px 0 0
 
   <div class="item">
     <h3 class="item-t"><span class="num">4</span>Date of Manufacture</h3>
-    <p class="plain" data-trace="date">On the battery label</p>
+    <p class="plain">On the battery label</p>
   </div>
 
   <div class="item">
     <h3 class="item-t"><span class="num">5</span>Weight</h3>
-    <p class="plain">Approx 7.7g</p>
+    <p class="plain">Approx 12.5g</p>
   </div>
 
   <div class="item">
@@ -337,48 +280,5 @@ footer{text-align:center; color:var(--muted); font-size:.85rem; padding:10px 0 0
 </footer>
 
 </div>
-<script>
-window.__I18N__='{}';
-(function(){
-  var D = window.__I18N__ ? JSON.parse(window.__I18N__) : {};
-  var sel = document.getElementById('lang-select');
-  var note = document.getElementById('lang-note');
-  var noteTxt = document.getElementById('lang-note-text');
-  var DISCLAIMER = 'Only the English version is currently available.';
-  var orig = [];
-  var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
-  while (w.nextNode()) {
-    var n = w.currentNode, t = n.nodeValue.trim();
-    if (t) orig.push([n, t]);
-  }
-  function applyDate() {
-    var d = (new URLSearchParams(location.search).get('d') || '').trim().slice(0, 64);
-    if (d) {
-      var el = document.querySelector('[data-trace="date"]');
-      if (el) el.textContent = d;
-    }
-  }
-  function apply(lang) {
-    var dict = (lang !== 'en' && D[lang]) ? D[lang] : null;
-    for (var i = 0; i < orig.length; i++) {
-      var v = dict ? dict[orig[i][1]] : null;
-      orig[i][0].nodeValue = (v != null && v !== '') ? v : orig[i][1];
-    }
-    document.documentElement.lang = lang;
-    applyDate();
-    if (lang === 'en') { note.classList.remove('show'); }
-    else {
-      noteTxt.textContent = (dict && dict[DISCLAIMER]) || DISCLAIMER;
-      note.classList.add('show');
-    }
-  }
-  sel.addEventListener('change', function(){ apply(sel.value); });
-  document.getElementById('lang-note-close').addEventListener('click', function(){
-    sel.value = 'en'; apply('en');
-  });
-  var q = (new URLSearchParams(location.search).get('lang') || '').toLowerCase();
-  if (q && D[q]) { sel.value = q; apply(q); } else { applyDate(); }
-})();
-</script>
 </body>
 </html>
